@@ -1,0 +1,14 @@
+# Untuk Windows/Linux CPU-only, disarankan instal torch lebih dulu:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+streamlit>=1.40,<2
+pandas>=2.1,<4
+pymupdf>=1.24,<3
+requests>=2.31,<3
+gdown>=5.1,<7
+faiss-cpu>=1.9,<2
+sentence-transformers>=3.0,<7
+rank-bm25>=0.2.2,<1
+langchain-text-splitters>=0.3,<2
+openai>=1.40,<4
+python-dotenv>=1.0,<2
+numpy>=1.26,<3
