@@ -1,0 +1,1246 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --na-navy: #17365d;
+  --na-primary: #245b91;
+  --na-light: #eaf2f9;
+  --na-bg: #f7f9fc;
+  --na-surface: #ffffff;
+  --na-text: #253449;
+  --na-muted: #718096;
+  --na-border: #e2e8f0;
+  --na-radius: 14px;
+  --na-radius-sm: 10px;
+  --na-shadow: 0 1px 2px rgba(23, 54, 93, 0.04);
+}
+
+html,
+body,
+.stApp,
+[data-testid="stAppViewContainer"] {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  color: var(--na-text);
+}
+
+html,
+body,
+.stApp {
+  overflow-x: hidden;
+}
+
+[data-testid="stAppViewContainer"] {
+  background: var(--na-bg);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stMainBlockContainer"] {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.6rem 2.4rem 6rem;
+}
+
+[data-testid="stMain"] {
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--na-primary);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Sidebar — ramping, tenang, dan mirip sidebar aplikasi chat modern         */
+/* ------------------------------------------------------------------------- */
+[data-testid="stSidebar"] {
+  background: #fbfcfe;
+  border-right: 1px solid var(--na-border);
+}
+
+[data-testid="stSidebar"][data-collapsed="false"] {
+  width: 264px !important;
+  min-width: 256px !important;
+  max-width: 272px !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+  padding: 0.5rem 0.6rem 0.8rem;
+}
+
+[data-testid="stSidebarUserContent"] > div {
+  height: 100%;
+}
+
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {
+  min-height: calc(100vh - 6.5rem);
+  gap: 0.1rem;
+}
+
+/* Streamlit memberi margin negatif pada markdown di sidebar. Tanpa
+   dinetralkan, judul riwayat dan tagline meluap ke elemen berikutnya. */
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+  margin-bottom: 0 !important;
+}
+
+[data-testid="stSidebar"] hr {
+  margin: 0.7rem 0;
+  border-color: var(--na-border);
+}
+
+/* Tombol buka/tutup bawaan Streamlit dibuat lebih tenang. */
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebar"] [data-testid="stExpandSidebarButton"] {
+  color: #64748b;
+}
+
+/* Header: nama aplikasi ringkas, tanpa logo besar. */
+.st-key-side_brand {
+  padding: 0.1rem 1.4rem 0 0;
+  gap: 0.2rem;
+}
+
+.na-side-tagline {
+  margin: 0;
+  padding-left: 2.1125rem;
+  color: var(--na-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* Judul riwayat memakai jarak pada wrapper Streamlit agar tidak
+   menumpuk dengan baris percakapan pertama. */
+[data-testid="stSidebar"]
+  [data-testid="stElementContainer"]:has(.na-side-title) {
+  margin: 0.75rem 0 0.4rem;
+}
+
+.na-side-title {
+  display: block;
+  margin: 0;
+  padding: 0 0.35rem;
+  color: var(--na-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+.na-side-label {
+  margin: 0.55rem 0 0.3rem;
+  padding: 0 0.4rem;
+  color: #8a97a8;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-testid="stSidebar"]
+  [data-testid="stElementContainer"]:has(.na-side-empty) {
+  margin: 0.15rem 0 0.5rem;
+}
+
+.na-side-empty {
+  margin: 0;
+  padding: 0 0.45rem;
+  color: var(--na-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+/* Riwayat memakai sisa ruang vertikal dan bisa digulir. */
+.st-key-side_history_list {
+  max-height: calc(100vh - 432px);
+  min-height: 2.5rem;
+  margin: 0.05rem 0 0;
+  padding-right: 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.st-key-side_history_list [data-testid="stVerticalBlock"] {
+  gap: 0.05rem;
+}
+
+/* Identitas aplikasi di bagian bawah sidebar. */
+[data-testid="stSidebarUserContent"]
+  > div
+  > [data-testid="stVerticalBlock"]
+  > [data-testid="stLayoutWrapper"]:last-child {
+  margin-top: auto;
+}
+
+.st-key-side_bottom {
+  padding-top: 0.4rem;
+}
+
+.st-key-side_bottom [data-testid="stMarkdownContainer"] {
+  margin-bottom: 0;
+}
+
+.st-key-side_bottom [data-testid="stElementContainer"],
+.st-key-side_bottom [data-testid="stVerticalBlock"] {
+  margin-bottom: 0;
+}
+
+.na-side-app {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.4rem 0;
+  border-top: 1px solid var(--na-border);
+}
+
+.na-side-app-icon {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  opacity: 0.9;
+}
+
+.na-side-app-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.na-side-app-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.na-side-app-text strong {
+  color: var(--na-navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.na-side-app-text span {
+  color: var(--na-muted);
+  font-size: 0.66rem;
+  line-height: 1.35;
+}
+
+/* Navigasi: baris rata, tanpa kartu, seperti daftar chat. */
+[data-testid="stSidebar"] .stButton button {
+  justify-content: flex-start;
+  gap: 0.55rem;
+  min-height: 2.55rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--na-navy);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  box-shadow: none;
+}
+
+/* Isi bawaan tombol Streamlit ditengahkan; paksa rata kiri agar ikon
+   dan teks semua menu berdiri pada garis yang sama. */
+[data-testid="stSidebar"] .stButton button > div,
+[data-testid="stSidebar"] .stButton button > div > span {
+  width: 100%;
+  justify-content: flex-start !important;
+  text-align: left;
+}
+
+[data-testid="stSidebar"] .stButton button:hover {
+  border-color: transparent;
+  background: var(--na-light);
+  color: var(--na-navy);
+}
+
+[data-testid="stSidebar"] .stButton button p {
+  color: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+[data-testid="stSidebar"] .stButton button [data-testid="stIconMaterial"] {
+  color: var(--na-muted);
+  font-size: 1.08rem;
+}
+
+[data-testid="stSidebar"] .stButton button:hover [data-testid="stIconMaterial"] {
+  color: var(--na-primary);
+}
+
+/* Menu aktif: latar light blue, bukan biru tua. */
+.st-key-nav_generation_active .stButton button,
+.st-key-nav_evaluation_active .stButton button,
+.st-key-nav_settings_active .stButton button {
+  border-color: transparent;
+  background: var(--na-light);
+  color: var(--na-navy);
+}
+
+.st-key-nav_generation_active .stButton button p,
+.st-key-nav_evaluation_active .stButton button p,
+.st-key-nav_settings_active .stButton button p {
+  color: var(--na-navy);
+  font-weight: 600;
+}
+
+.st-key-nav_generation_active .stButton button [data-testid="stIconMaterial"],
+.st-key-nav_evaluation_active .stButton button [data-testid="stIconMaterial"],
+.st-key-nav_settings_active .stButton button [data-testid="stIconMaterial"] {
+  color: var(--na-primary);
+}
+
+/* Percakapan Baru: aksi utama berwarna primary blue. */
+.st-key-nav_new {
+  margin: 0.3rem 0 0.35rem;
+}
+
+.st-key-nav_new .stButton button {
+  min-height: 2.625rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--na-primary);
+  border-radius: 9px;
+  background: var(--na-primary);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.st-key-nav_new .stButton button p {
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.st-key-nav_new .stButton button [data-testid="stIconMaterial"] {
+  color: #ffffff;
+  font-size: 1.08rem;
+}
+
+.st-key-nav_new .stButton button:hover {
+  border-color: #1e4e7c;
+  background: #1e4e7c;
+}
+
+.st-key-nav_new .stButton button:hover p,
+.st-key-nav_new .stButton button:hover [data-testid="stIconMaterial"] {
+  color: #ffffff;
+}
+
+/* Header aplikasi tampil sebagai teks navy, bukan logo besar. */
+.st-key-side_brand .stButton button {
+  min-height: 2.1rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.st-key-side_brand .stButton button p {
+  color: var(--na-navy);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.st-key-side_brand .stButton button [data-testid="stIconMaterial"] {
+  color: var(--na-primary);
+  font-size: 1.3rem;
+}
+
+.st-key-side_brand .stButton button:hover {
+  background: var(--na-light);
+}
+
+/* Baris riwayat percakapan: satu baris, ellipsis, tanpa border. */
+[class*="st-key-history_row_"] .stButton button {
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.32rem 0.5rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+}
+
+[class*="st-key-history_row_"] .stButton button > div {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[class*="st-key-history_row_"] .stButton button p {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: var(--na-muted);
+  font-size: 0.79rem;
+  font-weight: 400;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[class*="st-key-history_row_"] .stButton button:hover p {
+  color: var(--na-navy);
+}
+
+[class*="st-key-history_row_"][class*="active"] .stButton button {
+  background: var(--na-light);
+}
+
+[class*="st-key-history_row_"][class*="active"] .stButton button p {
+  color: var(--na-navy);
+  font-weight: 500;
+}
+
+/* Hapus percakapan tetap tersedia tanpa mendominasi sidebar. */
+.st-key-side_delete {
+  margin-top: 0.35rem;
+}
+
+.st-key-side_delete .stButton button {
+  min-height: 2rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.st-key-side_delete .stButton button p {
+  color: var(--na-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.st-key-side_delete .stButton button [data-testid="stIconMaterial"] {
+  color: var(--na-muted);
+  font-size: 1rem;
+}
+
+.st-key-side_delete .stButton button:hover {
+  background: var(--na-light);
+}
+
+.st-key-side_delete .stButton button:hover p,
+.st-key-side_delete .stButton button:hover [data-testid="stIconMaterial"] {
+  color: var(--na-primary);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Shared bits                                                               */
+/* ------------------------------------------------------------------------- */
+.na-stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.na-stat-row.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.na-stat-row.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.na-stat {
+  min-width: 0;
+  padding: 0.62rem 0.7rem;
+  border: 1px solid var(--na-border);
+  border-radius: var(--na-radius-sm);
+  background: #fbfcfe;
+}
+
+.na-stat-value {
+  color: var(--na-navy);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.na-stat-label {
+  margin-top: 0.18rem;
+  color: var(--na-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.na-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  margin: 0.1rem 0 0.55rem;
+}
+
+.na-status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--na-text);
+  font-size: 0.77rem;
+}
+
+.na-status-row .na-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f9d6b;
+}
+
+.na-status-row .na-dot.off {
+  background: #cbd5e1;
+}
+
+.na-status-note {
+  margin-left: auto;
+  color: var(--na-muted);
+  font-size: 0.69rem;
+}
+
+.na-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1f9d6b;
+  box-shadow: 0 0 0 3px rgba(31, 157, 107, 0.15);
+}
+
+.na-status-dot.warn {
+  background: #d68a1f;
+  box-shadow: 0 0 0 3px rgba(214, 138, 31, 0.16);
+}
+
+.na-inline-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.1rem 0 0.6rem;
+  padding: 0.5rem 0.62rem;
+  border: 1px solid #d9e7f3;
+  border-radius: var(--na-radius-sm);
+  background: var(--na-light);
+  color: var(--na-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.na-inline-status.warn {
+  border-color: #f0dfc2;
+  background: #fdf7ec;
+  color: #8a5a14;
+}
+
+.na-inline-status code {
+  font-size: 0.72rem;
+}
+
+.na-eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--na-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.na-section-label {
+  margin: 1.5rem 0 0.65rem;
+  color: var(--na-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.st-key-gen_form_panel .na-section-label,
+.st-key-gen_result_panel .na-section-label,
+.st-key-eval_setup_panel .na-section-label,
+.st-key-eval_results_panel .na-section-label {
+  margin-top: 0;
+}
+
+.na-result-title {
+  margin: 0.9rem 0 0.5rem;
+  color: var(--na-navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.na-metric-label {
+  margin: 1rem 0 0.5rem;
+  color: var(--na-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.na-hint {
+  padding: 0.8rem 0.95rem;
+  border: 1px dashed #cbd9e8;
+  border-radius: var(--na-radius-sm);
+  background: #fbfdff;
+  color: var(--na-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Welcome screen                                                            */
+/* ------------------------------------------------------------------------- */
+.st-key-chat_shell {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.na-welcome {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.4rem 1rem 0.6rem;
+  text-align: center;
+}
+
+.na-welcome-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 1rem;
+}
+
+.na-welcome-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.na-welcome .na-eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.na-welcome-title {
+  margin: 0 0 0.55rem;
+  color: var(--na-navy);
+  font-size: clamp(1.7rem, 3.1vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.na-welcome-sub {
+  margin: 0 0 0.85rem;
+  color: var(--na-primary);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.na-welcome-desc {
+  max-width: 640px;
+  margin: 0 auto 0.9rem;
+  color: #53647c;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.na-welcome-guide {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--na-border);
+  color: var(--na-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.na-category {
+  margin: 1.4rem 0 0.6rem;
+  color: var(--na-navy);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Welcome question cards */
+.st-key-prompt_grid .stButton button {
+  width: 100%;
+  min-height: 84px;
+  height: 100%;
+  padding: 0.85rem 0.95rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border: 1px solid var(--na-border);
+  border-radius: var(--na-radius);
+  background: var(--na-surface);
+  color: var(--na-text);
+  text-align: left;
+  white-space: normal;
+  box-shadow: var(--na-shadow);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease, background 0.15s ease;
+}
+
+.st-key-prompt_grid .stButton button p {
+  width: 100%;
+  margin: 0;
+  color: inherit;
+  font-size: 0.87rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+
+.st-key-prompt_grid .stButton button:hover {
+  border-color: #b9d2e9;
+  background: #fbfdff;
+  box-shadow: 0 8px 20px rgba(36, 91, 145, 0.09);
+  transform: translateY(-1px);
+}
+
+.st-key-prompt_grid .stButton button:focus:not(:active) {
+  border-color: var(--na-primary);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Contextual follow-up chips                                                */
+/* ------------------------------------------------------------------------- */
+.st-key-followup_chips {
+  margin-top: 1.2rem;
+  padding-top: 0.2rem;
+}
+
+.na-chip-label {
+  margin-bottom: 0.45rem;
+  color: var(--na-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.st-key-followup_chips [data-testid="stHorizontalBlock"] {
+  gap: 0.5rem;
+}
+
+.st-key-followup_chips .stButton button {
+  width: 100%;
+  min-height: 2.35rem;
+  height: 100%;
+  padding: 0.42rem 0.7rem;
+  align-items: center;
+  justify-content: flex-start;
+  border: 1px solid #d7e5f2;
+  border-radius: 999px;
+  background: #f4f9fe;
+  color: var(--na-primary);
+  text-align: left;
+  white-space: normal;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.st-key-followup_chips .stButton button p {
+  width: 100%;
+  margin: 0;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+
+.st-key-followup_chips .stButton button:hover {
+  border-color: var(--na-primary);
+  background: var(--na-light);
+  box-shadow: 0 3px 10px rgba(36, 91, 145, 0.09);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Chat                                                                      */
+/* ------------------------------------------------------------------------- */
+[data-testid="stChatMessage"] {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  background: transparent;
+  align-items: flex-start;
+}
+
+[data-testid="stChatMessageContent"] {
+  max-width: 100%;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--na-border);
+  border-radius: 4px 16px 16px 16px;
+  background: var(--na-surface);
+  box-shadow: var(--na-shadow);
+  overflow-wrap: anywhere;
+}
+
+[data-testid="stChatMessageContent"] p {
+  margin-bottom: 0.6rem;
+  line-height: 1.65;
+}
+
+[data-testid="stChatMessageContent"] p:last-child {
+  margin-bottom: 0;
+}
+
+[data-testid="stChatMessageContent"] h1,
+[data-testid="stChatMessageContent"] h2,
+[data-testid="stChatMessageContent"] h3 {
+  color: var(--na-navy);
+}
+
+.na-assistant-label {
+  margin-bottom: 0.4rem;
+  color: var(--na-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* User bubble, right aligned */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: 82%;
+  margin-left: auto;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"])
+  [data-testid="stChatMessageContent"] {
+  max-width: 100%;
+  border: 1px solid #d9e7f3;
+  border-radius: 16px 4px 16px 16px;
+  background: var(--na-light);
+  color: var(--na-text);
+  box-shadow: none;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"])
+  [data-testid="stChatMessageContent"]
+  a {
+  color: var(--na-primary);
+  text-decoration: underline;
+}
+
+[data-testid="stChatMessageAvatarUser"] {
+  border-radius: 10px;
+  background: #dbe9f6 !important;
+  color: var(--na-primary) !important;
+}
+
+[data-testid="stChatMessageAvatarAssistant"] {
+  border-radius: 10px;
+  background: var(--na-light) !important;
+  color: var(--na-primary) !important;
+}
+
+/* Chat input */
+.st-key-chat_input {
+  width: 100%;
+  max-width: 860px;
+  margin: 0.4rem auto 0;
+}
+
+[data-testid="stChatInput"] {
+  border: 1px solid var(--na-border);
+  border-radius: 16px;
+  background: var(--na-surface);
+  box-shadow: 0 6px 22px rgba(23, 54, 93, 0.07);
+}
+
+[data-testid="stChatInput"] > div {
+  border: none !important;
+}
+
+[data-testid="stChatInputTextArea"] {
+  font-size: 0.95rem;
+}
+
+[data-testid="stChatInputSubmitButton"] {
+  border-radius: 10px !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/* References                                                                */
+/* ------------------------------------------------------------------------- */
+.na-ref-card {
+  margin: 0.55rem 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--na-border);
+  border-radius: 12px;
+  background: #fbfdff;
+}
+
+.na-ref-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.na-ref-icon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  color: var(--na-primary);
+}
+
+.na-ref-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.na-ref-id {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.na-ref-name {
+  color: var(--na-navy);
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.na-ref-meta {
+  margin-top: 0.08rem;
+  color: var(--na-muted);
+  font-size: 0.69rem;
+  line-height: 1.35;
+}
+
+.na-ref-link {
+  flex: 0 0 auto;
+  margin-left: 0.4rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid #d7e5f2;
+  border-radius: 999px;
+  background: var(--na-surface);
+  color: var(--na-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.na-ref-link:hover {
+  border-color: var(--na-primary);
+  background: var(--na-light);
+  text-decoration: none;
+}
+
+.na-ref-locations {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--na-border);
+}
+
+.na-ref-loc {
+  padding: 0.55rem 0 0.15rem;
+}
+
+.na-ref-loc + .na-ref-loc {
+  border-top: 1px dashed #e6edf5;
+  margin-top: 0.35rem;
+}
+
+.na-ref-loc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.28rem;
+}
+
+.na-ref-page {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background: var(--na-light);
+  color: var(--na-primary);
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.na-ref-snippet {
+  margin: 0;
+  color: #4a5b71;
+  font-size: 0.81rem;
+  line-height: 1.62;
+}
+
+.na-ref-snippet.na-ref-empty {
+  color: var(--na-muted);
+  font-style: italic;
+}
+
+.na-ref-more {
+  margin-top: 0.35rem;
+}
+
+.na-ref-more summary {
+  color: var(--na-primary);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.na-ref-full {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  background: var(--na-surface);
+  color: #4a5b71;
+  font-size: 0.8rem;
+  line-height: 1.62;
+  white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Tool pages                                                                */
+/* ------------------------------------------------------------------------- */
+.na-page-head {
+  max-width: 820px;
+  margin: 0.2rem 0 1.3rem;
+}
+
+.na-page-title {
+  margin: 0 0 0.4rem;
+  color: var(--na-navy);
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.na-page-desc {
+  margin: 0;
+  color: var(--na-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.st-key-gen_form_panel,
+.st-key-gen_result_panel,
+.st-key-eval_setup_panel,
+.st-key-eval_progress_panel,
+.st-key-eval_results_panel {
+  margin-bottom: 0.9rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--na-border);
+  border-radius: 16px;
+  background: var(--na-surface);
+  box-shadow: var(--na-shadow);
+}
+
+.st-key-eval_setup_panel .na-section-label,
+.st-key-eval_results_panel .na-section-label {
+  margin-bottom: 0.55rem;
+}
+
+[data-testid="stMetric"] {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--na-border);
+  border-radius: var(--na-radius-sm);
+  background: #fbfcfe;
+}
+
+[data-testid="stMetricLabel"] {
+  color: var(--na-muted);
+  font-size: 0.74rem;
+}
+
+[data-testid="stMetricValue"] {
+  color: var(--na-navy);
+  font-size: 1.35rem;
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Native components                                                         */
+/* ------------------------------------------------------------------------- */
+[data-testid="stExpander"] {
+  border: 1px solid var(--na-border);
+  border-radius: 12px;
+  background: var(--na-surface);
+  overflow: hidden;
+}
+
+[data-testid="stExpander"] details > summary {
+  color: var(--na-navy);
+  font-weight: 600;
+}
+
+[data-testid="stExpander"] details > summary:hover {
+  color: var(--na-primary);
+}
+
+[data-testid="stExpanderDetails"] {
+  padding-top: 0.15rem;
+}
+
+[data-testid="stAlert"] {
+  border-radius: 12px;
+}
+
+.stButton button,
+.stDownloadButton button {
+  border-radius: var(--na-radius-sm);
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.stButton button[kind="primary"],
+[data-testid="stBaseButton-primary"] {
+  border-color: var(--na-primary);
+  background: var(--na-primary);
+}
+
+.stButton button[kind="primary"]:hover,
+[data-testid="stBaseButton-primary"]:hover {
+  border-color: var(--na-navy);
+  background: var(--na-navy);
+}
+
+[data-testid="stProgress"] > div > div {
+  background: var(--na-primary);
+}
+
+[data-testid="stMarkdownContainer"] a {
+  color: var(--na-primary);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Responsive                                                                */
+/* ------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+  }
+
+  [data-testid="stSidebar"][data-collapsed="false"] {
+    width: 264px !important;
+    min-width: 256px !important;
+    max-width: 272px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 1.2rem 1rem 5.5rem;
+  }
+
+  [data-testid="stSidebar"][data-collapsed="false"] {
+    width: 86vw !important;
+    min-width: 240px !important;
+    max-width: 86vw !important;
+  }
+
+  .na-welcome {
+    padding-top: 1.5rem;
+  }
+
+  .na-welcome-title {
+    font-size: 1.58rem;
+  }
+
+  .na-welcome-desc,
+  .na-welcome-guide {
+    font-size: 0.87rem;
+  }
+
+  .na-page-title {
+    font-size: 1.45rem;
+  }
+
+  .na-stat-row.three,
+  .na-stat-row.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  [data-testid="stMainBlockContainer"] [data-testid="column"] {
+    width: 100% !important;
+    min-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    max-width: 94%;
+  }
+
+  [data-testid="stChatMessageContent"] {
+    max-width: 100% !important;
+    padding: 0.82rem 0.9rem;
+  }
+
+  .st-key-prompt_grid .stButton button {
+    min-height: 0;
+  }
+
+  .na-ref-head {
+    flex-wrap: wrap;
+  }
+
+  .na-ref-link {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 1rem 0.8rem 5rem;
+  }
+
+  .na-welcome {
+    padding: 1.1rem 0.2rem 0.4rem;
+  }
+
+  .na-welcome-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .na-welcome-title {
+    font-size: 1.38rem;
+  }
+
+  .na-welcome-sub {
+    font-size: 0.92rem;
+  }
+
+  .na-stat-row,
+  .na-stat-row.three,
+  .na-stat-row.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .st-key-followup_chips .stButton button {
+    border-radius: 12px;
+  }
+
+  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    max-width: 100%;
+  }
+}
